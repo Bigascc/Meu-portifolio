@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caio Carvalho | Software Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #020617; color: #f8fafc; overflow-x: hidden; }
+        .gradient-text { background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; color: transparent; }
+        .page-section { display: none; opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .page-section.active { display: block !important; opacity: 1; transform: translateY(0); }
+        .terminal-bg { background-color: #0f172a; border: 1px solid #1e293b; }
+    </style>
+</head>
+<body class="font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="p-6 fixed top-0 w-full bg-slate-950/90 backdrop-blur-xl z-50 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-black gradient-text cursor-pointer" onclick="showPage('home')">BIGASCC</h1>
+            <div class="hidden md:flex space-x-8">
+                <button onclick="showPage('home')" class="nav-link hover:text-sky-400 transition font-medium text-white">Início</button>
+                <button onclick="showPage('projetos')" class="nav-link hover:text-sky-400 transition font-medium text-white">Projetos</button>
+                <button onclick="showPage('habilidades')" class="nav-link hover:text-sky-400 transition font-medium text-white">Stack</button>
+                <button onclick="showPage('contato')" class="nav-link hover:text-sky-400 transition font-medium text-white">Contato</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-32 pb-20 px-6 max-w-6xl mx-auto w-full">
+        
+        <section id="home" class="page-section active text-center">
+            <div class="terminal-bg inline-block p-4 rounded-lg mb-8 font-mono text-sm text-sky-400 shadow-2xl">
+                <span class="text-slate-500"># Local: Formosa, GO</span><br>
+                <span class="text-emerald-400">➜</span> <span id="terminal-text"></span><span class="animate-pulse">|</span>
+            </div>
+            <h2 class="text-6xl md:text-7xl font-black mb-6 text-white tracking-tighter leading-none">
+                Codificando <span class="gradient-text">Eficiência.</span>
+            </h2>
+            <p class="text-slate-400 text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                Especialista em automação com Python. Transformo processos manuais lentos em sistemas digitais precisos e escaláveis.
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl mx-auto mt-12">
+                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+                    <div class="text-3xl font-bold text-sky-500">-90%</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest mt-1">Tempo de Processo</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
+                    <div class="text-3xl font-bold text-emerald-500">100%</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest mt-1">Precisão de Dados</div>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 col-span-2 md:col-span-1">
+                    <div class="text-3xl font-bold text-indigo-500">+1k</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest mt-1">Arquivos/Hora</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projetos" class="page-section">
+            <h3 class="text-4xl font-black mb-12 text-white italic">/casos-de-sucesso</h3>
+            <div class="space-y-12">
+                <div class="group relative bg-slate-900/30 p-8 rounded-3xl border border-slate-800 hover:bg-slate-900/50 transition duration-500">
+                    <h4 class="text-3xl font-bold text-white mb-4">Arquitetura de Dados (CBB & ATAC)</h4>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        Desenvolvimento de um motor de organização em Python que gerencia a hierarquia documental de departamentos financeiros e de RH.
+                    </p>
+                    <div class="flex gap-4 font-mono text-xs uppercase text-sky-400">
+                        <span>#python_os</span> <span>#automation</span> <span>#clean_code</span>
+                    </div>
+                </div>
+                <div class="group relative bg-slate-900/30 p-8 rounded-3xl border border-slate-800 hover:bg-slate-900/50 transition duration-500">
+                    <h4 class="text-3xl font-bold text-white mb-4">Pipeline Financeiro (Grupo Coury)</h4>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        Parsing de dados de planilhas Excel para geração dinâmica de documentos PDF personalizados.
+                    </p>
+                    <div class="flex gap-4 font-mono text-xs uppercase text-emerald-400">
+                        <span>#pandas</span> <span>#pypdf</span> <span>#xlsx_to_pdf</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="habilidades" class="page-section">
+            <h3 class="text-4xl font-black mb-12 text-white italic">/minha-stack</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-white">
+                <div class="p-8 bg-slate-900 border border-slate-800 rounded-2xl hover:border-sky-500/50 transition">
+                    <div class="text-4xl mb-4">🐍</div>
+                    <h5 class="font-bold text-xl mb-4 text-white">Back-end & Automação</h5>
+                    <ul class="text-slate-400 text-sm space-y-2">
+                        <li>• <strong>Python</strong> (Linguagem Principal)</li>
+                        <li>• <strong>Pandas / Openpyxl</strong> (Dados)</li>
+                        <li>• <strong>OS / Shutil</strong> (Arquivos)</li>
+                        <li>• <strong>Python-Docx / PyPDF</strong> (Docs)</li>
+                    </ul>
+                </div>
+                <div class="p-8 bg-slate-900 border border-slate-800 rounded-2xl hover:border-sky-500/50 transition">
+                    <div class="text-4xl mb-4">🌐</div>
+                    <h5 class="font-bold text-xl mb-4 text-white">Front-end</h5>
+                    <ul class="text-slate-400 text-sm space-y-2">
+                        <li>• <strong>HTML5 / CSS3</strong></li>
+                        <li>• <strong>Tailwind CSS</strong> (Design)</li>
+                        <li>• <strong>JavaScript</strong> (Lógica)</li>
+                    </ul>
+                </div>
+                <div class="p-8 bg-slate-900 border border-slate-800 rounded-2xl hover:border-sky-500/50 transition">
+                    <div class="text-4xl mb-4">🛠️</div>
+                    <h5 class="font-bold text-xl mb-4 text-white">Ferramentas</h5>
+                    <ul class="text-slate-400 text-sm space-y-2">
+                        <li>• <strong>Git</strong> (Versionamento)</li>
+                        <li>• <strong>GitHub</strong> (Bigascc)</li>
+                        <li>• <strong>VS Code</strong> (IDE)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="page-section text-center">
+            <h3 class="text-5xl font-black mb-8 text-white">Pronto para o <span class="gradient-text">próximo nível?</span></h3>
+            <div class="bg-sky-600/10 border border-sky-500/20 p-10 rounded-3xl inline-block max-w-2xl">
+                <p class="text-slate-300 text-lg mb-8">Disponível para consultoria em automação e desenvolvimento de sistemas sob medida.</p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                    <div class="bg-slate-800/50 px-8 py-4 rounded-xl border border-slate-700 text-sky-400 font-mono">
+                        caiocarvalhocastro@gmail.com
+                    </div>
+                    <a href="https://github.com/Bigascc" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-white px-10 py-4 rounded-xl font-bold transition flex items-center gap-2">
+                        <span>Ver GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="p-8 border-t border-slate-900 text-center">
+        <p class="text-slate-600 text-xs font-mono uppercase">
+            CAIO CARVALHO // FORMOSA-GO // 2026
+        </p>
+    </footer>
+
+    <script>
+        const cmd = "python3 automacao_empresarial.py --status=active";
+        let j = 0;
+        function typeCmd() {
+            if (j < cmd.length) {
+                document.getElementById("terminal-text").innerHTML += cmd.charAt(j);
+                j++;
+                setTimeout(typeCmd, 70);
+            }
+        }
+        window.onload = typeCmd;
+
+        function showPage(id) {
+            document.querySelectorAll('.page-section').forEach(s => {
+                s.classList.remove('active');
+                s.style.display = 'none';
+            });
+            const target = document.getElementById(id);
+            target.style.display = 'block';
+            setTimeout(() => target.classList.add('active'), 50);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
